@@ -1,0 +1,61 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_TOP_DOWN()
+skinparam nodesep 45
+skinparam ranksep 70
+skinparam defaultFontName Arial
+skinparam dpi 110
+show stereotype
+
+title OrchestrPay — C2, вариант 1: отдельный сервис-оркестратор
+
+Person(client, "Клиент")
+System_Ext(market, "Маркетплейс", "Заказ и запуск оплаты")
+Person(operator, "Оператор безопасности")
+Person(sre, "Дежурный SRE")
+
+System_Boundary(op, "OrchestrPay") {
+  Container(orch, "Payment Orchestrator", "Сервис, клиент Zeebe", "BPMN-процесс оплаты\nи обработчики его шагов")
+  Container(camunda, "Camunda 8", "Zeebe, Operate, Tasklist", "Состояние процессов, таймеры,\nповторы, инциденты,\nзадачи оператора")
+  Container(payment, "Payment Service", "Сервис", "Платежи, их статусы\nи журнал операций")
+  ContainerDb(payment_db, "БД платежей", "PostgreSQL", "Платежи и журнал операций")
+  ContainerQueue(kafka, "Kafka", "Брокер сообщений", "Команды сервисам\nи их ответы")
+  Container(fraud, "FraudCheck Service", "Сервис", "Антифрод-правила\nи внешние проверки")
+  Container(notif, "Notification Service", "Сервис", "Уведомления клиенту\nи в безопасность")
+  Container(bankint, "Bank Integration Service", "Сервис интеграции с банком", "Шлюз, единая точка\nвызовов банка: команды\nиз Kafka → REST банка →\nрезультат в Kafka")
+  ContainerDb(cache, "Кеш AML", "Redis", "Последний результат\nAML-скрининга пары\nклиент–продавец")
+}
+
+System_Ext(bank, "Банк", "Заморозка, списание\nс переводом, разморозка")
+System_Ext(providers, "Внешние проверки", "AML, GeoRisk,\ncompliance, лимиты")
+System_Ext(security, "Система безопасности", "Анализ подозрительных\nплатежей")
+
+Rel_R(client, market, "Оформляет заказ\nи платит")
+Rel_D(market, orch, "Начать платёж", "REST")
+Rel_R(orch, camunda, "Запускает процесс,\nвыполняет его шаги", "gRPC")
+Rel_D(operator, camunda, "Решает ручные проверки", "Tasklist")
+Rel_D(sre, camunda, "Разбирает инциденты", "Operate")
+Rel(kafka, payment, "Команды платежа:\nсоздать, записать результат,\nсменить статус")
+Rel(payment, kafka, "Ответы")
+Rel_L(payment, payment_db, "Читает и пишет", "SQL")
+Rel_D(orch, kafka, "Команды проверок,\nуведомлений и банку")
+Rel_U(kafka, orch, "Ответы проверок\nи результаты операций банка")
+Rel_D(kafka, fraud, "Команды проверок")
+Rel_U(fraud, kafka, "Ответы проверок")
+Rel_D(kafka, notif, "Команды уведомлений")
+Rel_D(kafka, bankint, "Команды\nи запросы статуса")
+Rel_U(bankint, kafka, "Результаты операций")
+Rel_D(bankint, bank, "Заморозка, списание\nс переводом,\nразморозка, возврат", "REST")
+Rel_R(fraud, cache, "Читает и пишет", "Redis")
+Rel_D(fraud, providers, "Запросы проверок", "API провайдеров")
+Rel_D(notif, security, "Запрещённые платежи\nи проведённые по cut-off")
+Rel_U(notif, client, "Итог платежа", "push, email")
+Lay_R(payment_db, payment)
+Lay_R(payment, orch)
+Lay_R(orch, camunda)
+Lay_R(notif, bankint)
+Lay_R(bankint, fraud)
+Lay_R(fraud, cache)
+Lay_R(security, bank)
+Lay_R(bank, providers)
+@enduml
