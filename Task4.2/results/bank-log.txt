@@ -1,0 +1,179 @@
+19:01:25.567 info: Bank.BankStandIn[0] банк: состояние в /data/bank-state.json: заморозок 0, переводов 0, возвратов 0
+19:01:25.586 info: Bank.BankStandIn[0] 17d5d028-5d8d-4c99-8289-e1e52a618a03 банк: заморозка 17d5d028-5d8d-4c99-8289-e1e52a618a03:HOLD_FUNDS 1500.00 RUB — HELD
+19:01:25.931 info: Bank.BankStandIn[0] 17d5d028-5d8d-4c99-8289-e1e52a618a03 банк: перевод 17d5d028-5d8d-4c99-8289-e1e52a618a03:TRANSFER_TO_COUNTERPARTY продавцу seller-01 — DONE
+19:01:26.764 info: Bank.BankStandIn[0] 587d748c-212f-4e6a-ae42-0b20ed39b209 банк: заморозка 587d748c-212f-4e6a-ae42-0b20ed39b209:HOLD_FUNDS 2500.00 RUB — HELD
+19:01:26.912 info: Bank.BankStandIn[0] 587d748c-212f-4e6a-ae42-0b20ed39b209 банк: средства разморожены (587d748c-212f-4e6a-ae42-0b20ed39b209:RELEASE_FUNDS)
+19:01:27.546 info: Bank.BankStandIn[0] 17ddb962-4ae6-47ac-bace-b19a54a9970d банк: заморозка 17ddb962-4ae6-47ac-bace-b19a54a9970d:HOLD_FUNDS 32000.00 RUB — HELD
+19:02:00.613 info: Bank.BankStandIn[0] 17ddb962-4ae6-47ac-bace-b19a54a9970d банк: перевод 17ddb962-4ae6-47ac-bace-b19a54a9970d:TRANSFER_TO_COUNTERPARTY продавцу seller-03 — DONE
+19:02:02.717 info: Bank.BankStandIn[0] 9469d837-6f24-413e-a3e9-3664ebd9d495 банк: заморозка 9469d837-6f24-413e-a3e9-3664ebd9d495:HOLD_FUNDS 45000.00 RUB — HELD
+19:02:10.674 info: Bank.BankStandIn[0] 9469d837-6f24-413e-a3e9-3664ebd9d495 банк: средства разморожены (9469d837-6f24-413e-a3e9-3664ebd9d495:RELEASE_FUNDS)
+19:02:12.683 info: Bank.BankStandIn[0] 4f881355-1fdf-4d6d-b511-359d9262fda6 банк: заморозка 4f881355-1fdf-4d6d-b511-359d9262fda6:HOLD_FUNDS 1200.00 RUB — HELD
+19:02:17.101 info: Bank.BankStandIn[0] 4f881355-1fdf-4d6d-b511-359d9262fda6 банк: перевод 4f881355-1fdf-4d6d-b511-359d9262fda6:TRANSFER_TO_COUNTERPARTY продавцу seller-05 — DONE
+19:02:17.744 info: Bank.BankStandIn[0] cab8df33-3bcf-4e69-980b-6d97e8a4c0b2 банк: заморозка cab8df33-3bcf-4e69-980b-6d97e8a4c0b2:HOLD_FUNDS 51000.00 RUB — HELD
+19:02:28.452 info: Bank.BankStandIn[0] cab8df33-3bcf-4e69-980b-6d97e8a4c0b2 банк: перевод cab8df33-3bcf-4e69-980b-6d97e8a4c0b2:TRANSFER_TO_COUNTERPARTY продавцу seller-55 — DONE
+19:02:35.480 info: Bank.BankStandIn[0] 881c78c6-ae24-42dd-a927-52865e636d16 банк: заморозка 881c78c6-ae24-42dd-a927-52865e636d16:HOLD_FUNDS 1250.00 RUB — HELD
+19:02:39.358 info: Bank.BankStandIn[0] 881c78c6-ae24-42dd-a927-52865e636d16 банк: перевод 881c78c6-ae24-42dd-a927-52865e636d16:TRANSFER_TO_COUNTERPARTY продавцу seller-5c — DONE
+19:02:41.673 info: Bank.BankStandIn[0] eb43bcb7-58ed-4d87-ba24-a7953b764037 банк: заморозка eb43bcb7-58ed-4d87-ba24-a7953b764037:HOLD_FUNDS 3300.00 RUB — HELD
+19:02:41.924 warn: Bank.BankStandIn[0] eb43bcb7-58ed-4d87-ba24-a7953b764037 банк: перевод eb43bcb7-58ed-4d87-ba24-a7953b764037:TRANSFER_TO_COUNTERPARTY продавцу seller-06 — DONE, ответ потерян
+19:02:41.984 info: Bank.BankStandIn[0] eb43bcb7-58ed-4d87-ba24-a7953b764037 банк: статус перевод eb43bcb7-58ed-4d87-ba24-a7953b764037:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:02:43.211 info: Bank.BankStandIn[0] eb43bcb7-58ed-4d87-ba24-a7953b764037 банк: статус перевод eb43bcb7-58ed-4d87-ba24-a7953b764037:TRANSFER_TO_COUNTERPARTY — DONE
+19:02:47.368 info: Bank.BankStandIn[0] банк: состояние в /data/bank-state.json: заморозок 0, переводов 6, возвратов 0
+19:02:47.375 info: Bank.BankStandIn[0] eb43bcb7-58ed-4d87-ba24-a7953b764037 банк: статус перевод eb43bcb7-58ed-4d87-ba24-a7953b764037:TRANSFER_TO_COUNTERPARTY — DONE
+19:02:48.073 info: Bank.BankStandIn[0] 7ff3f1c2-6f91-4f41-b554-ab0676bd0339 банк: заморозка 7ff3f1c2-6f91-4f41-b554-ab0676bd0339:HOLD_FUNDS 2700.00 RUB — HELD
+19:02:48.217 warn: Bank.BankStandIn[0] 7ff3f1c2-6f91-4f41-b554-ab0676bd0339 банк: не отвечает на разморозку 7ff3f1c2-6f91-4f41-b554-ab0676bd0339:RELEASE_FUNDS
+19:02:49.523 warn: Bank.BankStandIn[0] 7ff3f1c2-6f91-4f41-b554-ab0676bd0339 банк: не отвечает на разморозку 7ff3f1c2-6f91-4f41-b554-ab0676bd0339:RELEASE_FUNDS
+19:02:51.776 warn: Bank.BankStandIn[0] 7ff3f1c2-6f91-4f41-b554-ab0676bd0339 банк: не отвечает на разморозку 7ff3f1c2-6f91-4f41-b554-ab0676bd0339:RELEASE_FUNDS
+19:02:56.380 warn: Bank.BankStandIn[0] 7ff3f1c2-6f91-4f41-b554-ab0676bd0339 банк: не отвечает на разморозку 7ff3f1c2-6f91-4f41-b554-ab0676bd0339:RELEASE_FUNDS
+19:03:00.856 warn: Bank.BankStandIn[0] 7ff3f1c2-6f91-4f41-b554-ab0676bd0339 банк: не отвечает на разморозку 7ff3f1c2-6f91-4f41-b554-ab0676bd0339:RELEASE_FUNDS
+19:03:05.367 warn: Bank.BankStandIn[0] 7ff3f1c2-6f91-4f41-b554-ab0676bd0339 банк: не отвечает на разморозку 7ff3f1c2-6f91-4f41-b554-ab0676bd0339:RELEASE_FUNDS
+19:03:09.419 warn: Bank.BankStandIn[0] 7ff3f1c2-6f91-4f41-b554-ab0676bd0339 банк: не отвечает на разморозку 7ff3f1c2-6f91-4f41-b554-ab0676bd0339:RELEASE_FUNDS
+19:03:13.470 warn: Bank.BankStandIn[0] 7ff3f1c2-6f91-4f41-b554-ab0676bd0339 банк: не отвечает на разморозку 7ff3f1c2-6f91-4f41-b554-ab0676bd0339:RELEASE_FUNDS
+19:03:17.547 warn: Bank.BankStandIn[0] 7ff3f1c2-6f91-4f41-b554-ab0676bd0339 банк: не отвечает на разморозку 7ff3f1c2-6f91-4f41-b554-ab0676bd0339:RELEASE_FUNDS
+19:03:22.030 warn: Bank.BankStandIn[0] 7ff3f1c2-6f91-4f41-b554-ab0676bd0339 банк: не отвечает на разморозку 7ff3f1c2-6f91-4f41-b554-ab0676bd0339:RELEASE_FUNDS
+19:03:49.990 info: Bank.BankStandIn[0] 7ff3f1c2-6f91-4f41-b554-ab0676bd0339 банк: средства разморожены (7ff3f1c2-6f91-4f41-b554-ab0676bd0339:RELEASE_FUNDS)
+19:03:50.992 info: Bank.BankStandIn[0] 8bf0d9f5-d00d-4d29-83ff-20672e1b67e6 банк: заморозка 8bf0d9f5-d00d-4d29-83ff-20672e1b67e6:HOLD_FUNDS 900.00 RUB — HELD
+19:03:51.156 info: Bank.BankStandIn[0] 8bf0d9f5-d00d-4d29-83ff-20672e1b67e6 банк: перевод 8bf0d9f5-d00d-4d29-83ff-20672e1b67e6:TRANSFER_TO_COUNTERPARTY продавцу seller-08 — DONE
+19:03:51.713 info: Bank.BankStandIn[0] e4627d56-1bab-4f12-b880-f09015f046fa банк: заморозка e4627d56-1bab-4f12-b880-f09015f046fa:HOLD_FUNDS 950.00 RUB — HELD
+19:03:54.520 info: Bank.BankStandIn[0] e4627d56-1bab-4f12-b880-f09015f046fa банк: перевод e4627d56-1bab-4f12-b880-f09015f046fa:TRANSFER_TO_COUNTERPARTY продавцу seller-08 — DONE
+19:03:55.477 info: Bank.BankStandIn[0] 65b1bd26-1722-4286-af5f-54b5a2e7f464 банк: заморозка 65b1bd26-1722-4286-af5f-54b5a2e7f464:HOLD_FUNDS 990.00 RUB — HELD
+19:03:59.683 info: Bank.BankStandIn[0] 65b1bd26-1722-4286-af5f-54b5a2e7f464 банк: перевод 65b1bd26-1722-4286-af5f-54b5a2e7f464:TRANSFER_TO_COUNTERPARTY продавцу seller-08 — DONE
+19:04:00.399 info: Bank.BankStandIn[0] 94701c22-9da6-46d1-8702-b0a04b790ae6 банк: заморозка 94701c22-9da6-46d1-8702-b0a04b790ae6:HOLD_FUNDS 970.00 RUB — HELD
+19:04:03.178 info: Bank.BankStandIn[0] 94701c22-9da6-46d1-8702-b0a04b790ae6 банк: средства разморожены (94701c22-9da6-46d1-8702-b0a04b790ae6:RELEASE_FUNDS)
+19:04:04.727 info: Bank.BankStandIn[0] aae25afc-97d8-454d-b043-910a8dbeeb96 банк: заморозка aae25afc-97d8-454d-b043-910a8dbeeb96:HOLD_FUNDS 700.00 RUB — HELD
+19:04:04.869 info: Bank.BankStandIn[0] aae25afc-97d8-454d-b043-910a8dbeeb96 банк: перевод aae25afc-97d8-454d-b043-910a8dbeeb96:TRANSFER_TO_COUNTERPARTY продавцу seller-09 — DONE
+19:04:09.539 info: Bank.BankStandIn[0] bfcc6a18-f95d-4175-8f33-8f5c7169add1 банк: заморозка bfcc6a18-f95d-4175-8f33-8f5c7169add1:HOLD_FUNDS 1800.00 RUB — HELD
+19:04:09.674 info: Bank.BankStandIn[0] bfcc6a18-f95d-4175-8f33-8f5c7169add1 банк: перевод bfcc6a18-f95d-4175-8f33-8f5c7169add1:TRANSFER_TO_COUNTERPARTY продавцу seller-10 — DONE
+19:04:42.635 info: Bank.BankStandIn[0] 53870cf8-db69-43b5-8c16-1dec684a4aad банк: заморозка 53870cf8-db69-43b5-8c16-1dec684a4aad:HOLD_FUNDS 1300.00 RUB — HELD
+19:04:42.892 info: Bank.BankStandIn[0] 53870cf8-db69-43b5-8c16-1dec684a4aad банк: перевод 53870cf8-db69-43b5-8c16-1dec684a4aad:TRANSFER_TO_COUNTERPARTY продавцу seller-12 — DONE
+19:04:43.374 info: Bank.BankStandIn[0] 76aa0975-0d22-425a-97db-578cb6b4f58a банк: заморозка 76aa0975-0d22-425a-97db-578cb6b4f58a:HOLD_FUNDS 1350.00 RUB — HELD
+19:04:43.557 info: Bank.BankStandIn[0] 76aa0975-0d22-425a-97db-578cb6b4f58a банк: перевод 76aa0975-0d22-425a-97db-578cb6b4f58a:TRANSFER_TO_COUNTERPARTY продавцу seller-12a — DONE
+19:05:49.957 info: Bank.BankStandIn[0] 15c319b8-8bd2-4528-a561-ed32735b555d банк: заморозка 15c319b8-8bd2-4528-a561-ed32735b555d:HOLD_FUNDS 1250.00 RUB — HELD
+19:05:50.231 info: Bank.BankStandIn[0] 15c319b8-8bd2-4528-a561-ed32735b555d банк: перевод 15c319b8-8bd2-4528-a561-ed32735b555d:TRANSFER_TO_COUNTERPARTY продавцу seller-12b — DONE
+19:06:38.356 warn: Bank.BankStandIn[0] 0707e104-c061-46b7-aa06-8c6fe2010a48 банк: запрос заморозки 0707e104-c061-46b7-aa06-8c6fe2010a48:HOLD_FUNDS задержался в сети, ответа нет
+19:06:38.381 info: Bank.BankStandIn[0] 0707e104-c061-46b7-aa06-8c6fe2010a48 банк: заморозка 0707e104-c061-46b7-aa06-8c6fe2010a48:HOLD_FUNDS отменена (заморозки не было)
+19:06:39.357 warn: Bank.BankStandIn[0] 0707e104-c061-46b7-aa06-8c6fe2010a48 банк: заморозка по ключу 0707e104-c061-46b7-aa06-8c6fe2010a48:HOLD_FUNDS пришла после отмены — ключ отменён, заморозка отклонена
+19:06:41.452 warn: Bank.BankStandIn[0] 09317ee2-2633-4c0a-bd63-2e412a0bc61d банк: заморозка 09317ee2-2633-4c0a-bd63-2e412a0bc61d:HOLD_FUNDS 1450.00 RUB проведена, ответ потерян
+19:06:41.473 info: Bank.BankStandIn[0] 09317ee2-2633-4c0a-bd63-2e412a0bc61d банк: заморозка 09317ee2-2633-4c0a-bd63-2e412a0bc61d:HOLD_FUNDS отменена
+19:06:42.586 info: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: заморозка b18da162-192d-43d7-b325-6c5e7ce6c0c0:HOLD_FUNDS 2100.00 RUB — HELD
+19:06:42.746 warn: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: запрос перевода b18da162-192d-43d7-b325-6c5e7ce6c0c0:TRANSFER_TO_COUNTERPARTY не дошёл до банка
+19:06:42.791 info: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: статус перевод b18da162-192d-43d7-b325-6c5e7ce6c0c0:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:06:43.942 info: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: статус перевод b18da162-192d-43d7-b325-6c5e7ce6c0c0:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:06:45.046 info: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: статус перевод b18da162-192d-43d7-b325-6c5e7ce6c0c0:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:06:46.153 info: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: статус перевод b18da162-192d-43d7-b325-6c5e7ce6c0c0:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:06:46.918 info: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: статус перевод b18da162-192d-43d7-b325-6c5e7ce6c0c0:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:06:52.087 info: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: статус перевод b18da162-192d-43d7-b325-6c5e7ce6c0c0:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:06:57.259 info: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: статус перевод b18da162-192d-43d7-b325-6c5e7ce6c0c0:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:07:02.692 info: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: статус перевод b18da162-192d-43d7-b325-6c5e7ce6c0c0:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:07:08.122 info: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: статус перевод b18da162-192d-43d7-b325-6c5e7ce6c0c0:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:07:13.773 info: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: статус перевод b18da162-192d-43d7-b325-6c5e7ce6c0c0:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:07:13.797 info: Bank.BankStandIn[0] b18da162-192d-43d7-b325-6c5e7ce6c0c0 банк: средства разморожены (b18da162-192d-43d7-b325-6c5e7ce6c0c0:RELEASE_FUNDS)
+19:07:14.822 info: Bank.BankStandIn[0] a518f4f9-21b3-4c08-a5bd-fda07ee38d6b банк: заморозка a518f4f9-21b3-4c08-a5bd-fda07ee38d6b:HOLD_FUNDS 99000.00 RUB — DECLINED
+19:07:15.549 info: Bank.BankStandIn[0] eabfb3d1-7673-4b88-9dbf-72278b30356c банк: заморозка eabfb3d1-7673-4b88-9dbf-72278b30356c:HOLD_FUNDS 2600.00 RUB — HELD
+19:07:15.670 info: Bank.BankStandIn[0] eabfb3d1-7673-4b88-9dbf-72278b30356c банк: перевод eabfb3d1-7673-4b88-9dbf-72278b30356c:TRANSFER_TO_COUNTERPARTY продавцу seller-16 — DECLINED
+19:07:15.734 info: Bank.BankStandIn[0] eabfb3d1-7673-4b88-9dbf-72278b30356c банк: средства разморожены (eabfb3d1-7673-4b88-9dbf-72278b30356c:RELEASE_FUNDS)
+19:07:16.291 info: Bank.BankStandIn[0] 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8 банк: заморозка 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8:HOLD_FUNDS 2700.00 RUB — HELD
+19:07:16.422 warn: Bank.BankStandIn[0] 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8 банк: запрос перевода 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8:TRANSFER_TO_COUNTERPARTY не дошёл до банка
+19:07:16.465 info: Bank.BankStandIn[0] 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8 банк: статус перевод 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:07:17.679 info: Bank.BankStandIn[0] 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8 банк: статус перевод 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:07:18.969 info: Bank.BankStandIn[0] 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8 банк: статус перевод 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:07:20.175 info: Bank.BankStandIn[0] 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8 банк: статус перевод 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:07:21.457 info: Bank.BankStandIn[0] 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8 банк: статус перевод 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:07:21.497 info: Bank.BankStandIn[0] 83b7f5a7-4814-4699-8c3a-16cdc3f1bde8 банк: средства разморожены (83b7f5a7-4814-4699-8c3a-16cdc3f1bde8:RELEASE_FUNDS)
+19:07:22.425 info: Bank.BankStandIn[0] 55d8ca14-a4f8-41ed-b414-a448c91e7ddf банк: заморозка 55d8ca14-a4f8-41ed-b414-a448c91e7ddf:HOLD_FUNDS 41000.00 RUB — HELD
+19:07:24.521 info: Bank.BankStandIn[0] 55d8ca14-a4f8-41ed-b414-a448c91e7ddf банк: средства разморожены (55d8ca14-a4f8-41ed-b414-a448c91e7ddf:RELEASE_FUNDS)
+19:07:30.583 info: Bank.BankStandIn[0] 569dcdf0-e497-4ce9-a933-b60e33879a1a банк: заморозка 569dcdf0-e497-4ce9-a933-b60e33879a1a:HOLD_FUNDS 1900.00 RUB — HELD
+19:07:52.958 info: Bank.BankStandIn[0] 569dcdf0-e497-4ce9-a933-b60e33879a1a банк: средства разморожены (569dcdf0-e497-4ce9-a933-b60e33879a1a:RELEASE_FUNDS)
+19:07:54.666 info: Bank.BankStandIn[0] b74786ba-4257-4e37-8c94-0ad6aaba89ba банк: заморозка b74786ba-4257-4e37-8c94-0ad6aaba89ba:HOLD_FUNDS 800.00 RUB — HELD
+19:07:54.791 info: Bank.BankStandIn[0] b74786ba-4257-4e37-8c94-0ad6aaba89ba банк: перевод b74786ba-4257-4e37-8c94-0ad6aaba89ba:TRANSFER_TO_COUNTERPARTY продавцу seller-20 — DONE
+19:07:56.477 info: Bank.BankStandIn[0] 8386132f-80b8-4490-92b5-ad957f4b04f4 банк: заморозка 8386132f-80b8-4490-92b5-ad957f4b04f4:HOLD_FUNDS 1100.00 RUB — HELD
+19:08:00.341 info: Bank.BankStandIn[0] 8386132f-80b8-4490-92b5-ad957f4b04f4 банк: перевод 8386132f-80b8-4490-92b5-ad957f4b04f4:TRANSFER_TO_COUNTERPARTY продавцу seller-21 — DONE
+19:08:03.552 info: Bank.BankStandIn[0] 0c774944-acae-4cc0-b0f8-023d0e0b48bd банк: заморозка 0c774944-acae-4cc0-b0f8-023d0e0b48bd:HOLD_FUNDS 1150.00 RUB — HELD
+19:08:07.217 info: Bank.BankStandIn[0] 0c774944-acae-4cc0-b0f8-023d0e0b48bd банк: перевод 0c774944-acae-4cc0-b0f8-023d0e0b48bd:TRANSFER_TO_COUNTERPARTY продавцу seller-21a — DONE
+19:08:25.614 info: Bank.BankStandIn[0] 0c774944-acae-4cc0-b0f8-023d0e0b48bd банк: возврат 0c774944-acae-4cc0-b0f8-023d0e0b48bd:REFUND_TO_CLIENT:1 1150.00 — DONE
+19:08:25.663 info: Bank.BankStandIn[0] 0c774944-acae-4cc0-b0f8-023d0e0b48bd банк: с продавца seller-21a списано 1150.00 из 1150.00 (0c774944-acae-4cc0-b0f8-023d0e0b48bd:RECOVER_FROM_COUNTERPARTY)
+19:08:33.802 info: Bank.BankStandIn[0] b5696a80-b726-4501-b6e9-87a9bbca7873 банк: заморозка b5696a80-b726-4501-b6e9-87a9bbca7873:HOLD_FUNDS 1500.00 RUB — HELD
+19:08:33.942 info: Bank.BankStandIn[0] b5696a80-b726-4501-b6e9-87a9bbca7873 банк: перевод b5696a80-b726-4501-b6e9-87a9bbca7873:TRANSFER_TO_COUNTERPARTY продавцу seller-r1 — DONE
+19:08:34.227 info: Bank.BankStandIn[0] b5696a80-b726-4501-b6e9-87a9bbca7873 банк: возврат b5696a80-b726-4501-b6e9-87a9bbca7873:REFUND_TO_CLIENT:1 1500.00 — DONE
+19:08:34.262 info: Bank.BankStandIn[0] b5696a80-b726-4501-b6e9-87a9bbca7873 банк: с продавца seller-r1 списано 1500.00 из 1500.00 (b5696a80-b726-4501-b6e9-87a9bbca7873:RECOVER_FROM_COUNTERPARTY)
+19:08:44.298 info: Bank.BankStandIn[0] 137f029b-68c9-447b-9f58-2b09d58479db банк: заморозка 137f029b-68c9-447b-9f58-2b09d58479db:HOLD_FUNDS 1600.00 RUB — HELD
+19:08:44.440 info: Bank.BankStandIn[0] 137f029b-68c9-447b-9f58-2b09d58479db банк: перевод 137f029b-68c9-447b-9f58-2b09d58479db:TRANSFER_TO_COUNTERPARTY продавцу seller-r2 — DONE
+19:08:44.727 warn: Bank.BankStandIn[0] 137f029b-68c9-447b-9f58-2b09d58479db банк: возврат 137f029b-68c9-447b-9f58-2b09d58479db:REFUND_TO_CLIENT:1 1600.00 — DONE, ответ потерян
+19:08:44.770 info: Bank.BankStandIn[0] 137f029b-68c9-447b-9f58-2b09d58479db банк: статус возврат 137f029b-68c9-447b-9f58-2b09d58479db:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:08:46.204 info: Bank.BankStandIn[0] 137f029b-68c9-447b-9f58-2b09d58479db банк: статус возврат 137f029b-68c9-447b-9f58-2b09d58479db:REFUND_TO_CLIENT:1 — DONE
+19:08:46.273 info: Bank.BankStandIn[0] 137f029b-68c9-447b-9f58-2b09d58479db банк: с продавца seller-r2 списано 1600.00 из 1600.00 (137f029b-68c9-447b-9f58-2b09d58479db:RECOVER_FROM_COUNTERPARTY)
+19:08:54.324 info: Bank.BankStandIn[0] 195bb425-10f8-4965-ad41-5957b16711e3 банк: заморозка 195bb425-10f8-4965-ad41-5957b16711e3:HOLD_FUNDS 1700.00 RUB — HELD
+19:08:54.461 info: Bank.BankStandIn[0] 195bb425-10f8-4965-ad41-5957b16711e3 банк: перевод 195bb425-10f8-4965-ad41-5957b16711e3:TRANSFER_TO_COUNTERPARTY продавцу seller-r3 — DONE
+19:08:54.738 info: Bank.BankStandIn[0] 195bb425-10f8-4965-ad41-5957b16711e3 банк: возврат 195bb425-10f8-4965-ad41-5957b16711e3:REFUND_TO_CLIENT:1 1700.00 — DECLINED
+19:09:08.845 info: Bank.BankStandIn[0] 195bb425-10f8-4965-ad41-5957b16711e3 банк: возврат 195bb425-10f8-4965-ad41-5957b16711e3:REFUND_TO_CLIENT:2 1700.00 — DONE
+19:09:08.892 info: Bank.BankStandIn[0] 195bb425-10f8-4965-ad41-5957b16711e3 банк: с продавца seller-r3 списано 1700.00 из 1700.00 (195bb425-10f8-4965-ad41-5957b16711e3:RECOVER_FROM_COUNTERPARTY)
+19:09:10.048 info: Bank.BankStandIn[0] e35ea17b-bd06-4c27-acb4-5fa068c2a4a4 банк: заморозка e35ea17b-bd06-4c27-acb4-5fa068c2a4a4:HOLD_FUNDS 1550.00 RUB — HELD
+19:09:10.199 info: Bank.BankStandIn[0] e35ea17b-bd06-4c27-acb4-5fa068c2a4a4 банк: перевод e35ea17b-bd06-4c27-acb4-5fa068c2a4a4:TRANSFER_TO_COUNTERPARTY продавцу seller-r6 — DONE
+19:09:10.522 info: Bank.BankStandIn[0] e35ea17b-bd06-4c27-acb4-5fa068c2a4a4 банк: возврат e35ea17b-bd06-4c27-acb4-5fa068c2a4a4:REFUND_TO_CLIENT:1 1550.00 — DONE
+19:09:10.718 info: Bank.BankStandIn[0] e35ea17b-bd06-4c27-acb4-5fa068c2a4a4 банк: с продавца seller-r6 списано 1550.00 из 1550.00 (e35ea17b-bd06-4c27-acb4-5fa068c2a4a4:RECOVER_FROM_COUNTERPARTY)
+19:09:23.648 info: Bank.BankStandIn[0] e5633fa8-e69c-4a48-aaf4-3ea4ae73c490 банк: заморозка e5633fa8-e69c-4a48-aaf4-3ea4ae73c490:HOLD_FUNDS 1500.00 RUB — HELD
+19:09:23.804 info: Bank.BankStandIn[0] e5633fa8-e69c-4a48-aaf4-3ea4ae73c490 банк: перевод e5633fa8-e69c-4a48-aaf4-3ea4ae73c490:TRANSFER_TO_COUNTERPARTY продавцу seller-r4 — DONE
+19:09:24.074 info: Bank.BankStandIn[0] e5633fa8-e69c-4a48-aaf4-3ea4ae73c490 банк: возврат e5633fa8-e69c-4a48-aaf4-3ea4ae73c490:REFUND_TO_CLIENT:1 1500.00 — DONE
+19:09:24.112 info: Bank.BankStandIn[0] e5633fa8-e69c-4a48-aaf4-3ea4ae73c490 банк: с продавца seller-r4 списано 500 из 1500.00 (e5633fa8-e69c-4a48-aaf4-3ea4ae73c490:RECOVER_FROM_COUNTERPARTY)
+19:09:48.228 info: Bank.BankStandIn[0] 773a04e3-03d3-4d81-af12-42043c0423e5 банк: заморозка 773a04e3-03d3-4d81-af12-42043c0423e5:HOLD_FUNDS 2200.00 RUB — HELD
+19:09:48.668 info: Bank.BankStandIn[0] 773a04e3-03d3-4d81-af12-42043c0423e5 банк: заморозка 773a04e3-03d3-4d81-af12-42043c0423e5:HOLD_FUNDS отменена
+19:09:49.936 info: Bank.BankStandIn[0] 2653834e-c470-4419-b8ab-4a5c4f49d57a банк: заморозка 2653834e-c470-4419-b8ab-4a5c4f49d57a:HOLD_FUNDS 2300.00 RUB — HELD
+19:10:12.242 info: Bank.BankStandIn[0] 2653834e-c470-4419-b8ab-4a5c4f49d57a банк: перевод 2653834e-c470-4419-b8ab-4a5c4f49d57a:TRANSFER_TO_COUNTERPARTY продавцу seller-22a — DONE
+19:10:12.680 info: Bank.BankStandIn[0] 2653834e-c470-4419-b8ab-4a5c4f49d57a банк: статус перевод 2653834e-c470-4419-b8ab-4a5c4f49d57a:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:10:26.665 info: Bank.BankStandIn[0] 85159ea6-7412-4ab4-b055-2bb0db4d2892 банк: заморозка 85159ea6-7412-4ab4-b055-2bb0db4d2892:HOLD_FUNDS 1050.00 RUB — HELD
+19:10:26.870 info: Bank.BankStandIn[0] 85159ea6-7412-4ab4-b055-2bb0db4d2892 банк: перевод 85159ea6-7412-4ab4-b055-2bb0db4d2892:TRANSFER_TO_COUNTERPARTY продавцу seller-23 — DONE
+19:10:54.138 info: Bank.BankStandIn[0] 72041aac-2d30-40c4-888d-cf5580ef5ff3 банк: заморозка 72041aac-2d30-40c4-888d-cf5580ef5ff3:HOLD_FUNDS 1750.00 RUB — HELD
+19:10:57.776 info: Bank.BankStandIn[0] 72041aac-2d30-40c4-888d-cf5580ef5ff3 банк: перевод 72041aac-2d30-40c4-888d-cf5580ef5ff3:TRANSFER_TO_COUNTERPARTY продавцу seller-r8 — DONE
+19:10:59.249 info: Bank.BankStandIn[0] 72041aac-2d30-40c4-888d-cf5580ef5ff3 банк: возврат 72041aac-2d30-40c4-888d-cf5580ef5ff3:REFUND_TO_CLIENT:1 1750.00 — DONE
+19:10:59.289 info: Bank.BankStandIn[0] 72041aac-2d30-40c4-888d-cf5580ef5ff3 банк: с продавца seller-r8 списано 1750.00 из 1750.00 (72041aac-2d30-40c4-888d-cf5580ef5ff3:RECOVER_FROM_COUNTERPARTY)
+19:11:03.861 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: заморозка 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:HOLD_FUNDS 1650.00 RUB — HELD
+19:11:03.997 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: перевод 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:TRANSFER_TO_COUNTERPARTY продавцу seller-r7 — DONE
+19:11:04.313 warn: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: запрос возврата 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 не дошёл до банка
+19:11:04.358 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:05.900 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:07.101 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:08.132 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:09.371 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:09.410 warn: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: запрос возврата 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 не дошёл до банка
+19:11:09.452 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:10.633 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:11.800 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:12.904 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:14.446 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:14.481 warn: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: запрос возврата 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 не дошёл до банка
+19:11:14.519 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:15.933 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:17.394 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:18.551 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: статус возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 — NOT_FOUND
+19:11:43.448 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: возврат 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:REFUND_TO_CLIENT:1 1650.00 — DONE
+19:11:43.490 info: Bank.BankStandIn[0] 56e3e2ee-72e1-49a6-a390-eb24fb5ccc58 банк: с продавца seller-r7 списано 1650.00 из 1650.00 (56e3e2ee-72e1-49a6-a390-eb24fb5ccc58:RECOVER_FROM_COUNTERPARTY)
+19:11:44.908 info: Bank.BankStandIn[0] 14b6c09d-8918-43e5-aebf-5e4bc5464f42 банк: заморозка 14b6c09d-8918-43e5-aebf-5e4bc5464f42:HOLD_FUNDS 1120.00 RUB — HELD
+19:11:46.440 info: Bank.BankStandIn[0] 14b6c09d-8918-43e5-aebf-5e4bc5464f42 банк: перевод 14b6c09d-8918-43e5-aebf-5e4bc5464f42:TRANSFER_TO_COUNTERPARTY продавцу seller-24 — DONE
+19:11:47.362 info: Bank.BankStandIn[0] 77fa1dac-072f-4aa4-a359-292df1778f30 банк: заморозка 77fa1dac-072f-4aa4-a359-292df1778f30:HOLD_FUNDS 1130.00 RUB — HELD
+19:11:50.634 info: Bank.BankStandIn[0] 77fa1dac-072f-4aa4-a359-292df1778f30 банк: средства разморожены (77fa1dac-072f-4aa4-a359-292df1778f30:RELEASE_FUNDS)
+19:11:52.007 info: Bank.BankStandIn[0] 065fe7fa-71ca-4240-9b17-1eb255fd9f4e банк: заморозка 065fe7fa-71ca-4240-9b17-1eb255fd9f4e:HOLD_FUNDS 1140.00 RUB — HELD
+19:11:52.103 info: Bank.BankStandIn[0] 065fe7fa-71ca-4240-9b17-1eb255fd9f4e банк: средства разморожены (065fe7fa-71ca-4240-9b17-1eb255fd9f4e:RELEASE_FUNDS)
+19:11:55.304 info: Bank.BankStandIn[0] eda11a6c-6ce3-4459-9199-0e2a64d4ab5b банк: заморозка eda11a6c-6ce3-4459-9199-0e2a64d4ab5b:HOLD_FUNDS 1160.00 RUB — HELD
+19:11:55.461 info: Bank.BankStandIn[0] eda11a6c-6ce3-4459-9199-0e2a64d4ab5b банк: перевод eda11a6c-6ce3-4459-9199-0e2a64d4ab5b:TRANSFER_TO_COUNTERPARTY продавцу seller-27 — DONE
+19:11:56.880 info: Bank.BankStandIn[0] b074e796-06de-4fe6-9e06-38df4139e60e банк: заморозка b074e796-06de-4fe6-9e06-38df4139e60e:HOLD_FUNDS 1170.00 RUB — HELD
+19:12:08.176 info: Bank.BankStandIn[0] b074e796-06de-4fe6-9e06-38df4139e60e банк: средства разморожены (b074e796-06de-4fe6-9e06-38df4139e60e:RELEASE_FUNDS)
+19:12:11.424 info: Bank.BankStandIn[0] 058dae6d-2a51-45c8-85f5-2d1736fa4a27 банк: заморозка 058dae6d-2a51-45c8-85f5-2d1736fa4a27:HOLD_FUNDS 1180.00 RUB — HELD
+19:12:15.879 info: Bank.BankStandIn[0] 058dae6d-2a51-45c8-85f5-2d1736fa4a27 банк: перевод 058dae6d-2a51-45c8-85f5-2d1736fa4a27:TRANSFER_TO_COUNTERPARTY продавцу seller-29 — DONE
+19:12:17.351 info: Bank.BankStandIn[0] dfe47146-54a6-448c-9233-feaaca4160d8 банк: заморозка dfe47146-54a6-448c-9233-feaaca4160d8:HOLD_FUNDS 2400.00 RUB — HELD
+19:12:29.560 info: Bank.BankStandIn[0] dfe47146-54a6-448c-9233-feaaca4160d8 банк: средства разморожены (dfe47146-54a6-448c-9233-feaaca4160d8:RELEASE_FUNDS)
+19:12:30.094 info: Bank.BankStandIn[0] dfe47146-54a6-448c-9233-feaaca4160d8 банк: статус перевод dfe47146-54a6-448c-9233-feaaca4160d8:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:12:30.751 info: Bank.BankStandIn[0] cb74bb35-09cd-46bc-9986-e02189971655 банк: заморозка cb74bb35-09cd-46bc-9986-e02189971655:HOLD_FUNDS 2450.00 RUB — HELD
+19:12:54.072 info: Bank.BankStandIn[0] cb74bb35-09cd-46bc-9986-e02189971655 банк: перевод cb74bb35-09cd-46bc-9986-e02189971655:TRANSFER_TO_COUNTERPARTY продавцу seller-31 — DONE
+19:12:54.515 info: Bank.BankStandIn[0] cb74bb35-09cd-46bc-9986-e02189971655 банк: статус перевод cb74bb35-09cd-46bc-9986-e02189971655:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:12:55.844 info: Bank.BankStandIn[0] a335b280-ce5f-4469-acb3-2b407fe4bf07 банк: заморозка a335b280-ce5f-4469-acb3-2b407fe4bf07:HOLD_FUNDS 2500.00 RUB — HELD
+19:12:56.023 warn: Bank.BankStandIn[0] a335b280-ce5f-4469-acb3-2b407fe4bf07 банк: запрос перевода a335b280-ce5f-4469-acb3-2b407fe4bf07:TRANSFER_TO_COUNTERPARTY не дошёл до банка
+19:12:56.072 info: Bank.BankStandIn[0] a335b280-ce5f-4469-acb3-2b407fe4bf07 банк: статус перевод a335b280-ce5f-4469-acb3-2b407fe4bf07:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:12:57.677 info: Bank.BankStandIn[0] a335b280-ce5f-4469-acb3-2b407fe4bf07 банк: статус перевод a335b280-ce5f-4469-acb3-2b407fe4bf07:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:12:58.894 info: Bank.BankStandIn[0] a335b280-ce5f-4469-acb3-2b407fe4bf07 банк: статус перевод a335b280-ce5f-4469-acb3-2b407fe4bf07:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:13:00.538 info: Bank.BankStandIn[0] a335b280-ce5f-4469-acb3-2b407fe4bf07 банк: статус перевод a335b280-ce5f-4469-acb3-2b407fe4bf07:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:13:01.576 info: Bank.BankStandIn[0] a335b280-ce5f-4469-acb3-2b407fe4bf07 банк: статус перевод a335b280-ce5f-4469-acb3-2b407fe4bf07:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:13:02.241 info: Bank.BankStandIn[0] a335b280-ce5f-4469-acb3-2b407fe4bf07 банк: статус перевод a335b280-ce5f-4469-acb3-2b407fe4bf07:TRANSFER_TO_COUNTERPARTY — NOT_FOUND
+19:13:02.384 info: Bank.BankStandIn[0] a335b280-ce5f-4469-acb3-2b407fe4bf07 банк: перевод a335b280-ce5f-4469-acb3-2b407fe4bf07:TRANSFER_TO_COUNTERPARTY продавцу seller-32 — DONE
+19:13:07.335 info: Bank.BankStandIn[0] a335b280-ce5f-4469-acb3-2b407fe4bf07 банк: статус перевод a335b280-ce5f-4469-acb3-2b407fe4bf07:TRANSFER_TO_COUNTERPARTY — DONE
+19:13:16.982 info: Bank.BankStandIn[0] a335b280-ce5f-4469-acb3-2b407fe4bf07 банк: статус перевод a335b280-ce5f-4469-acb3-2b407fe4bf07:TRANSFER_TO_COUNTERPARTY — DONE
+19:13:19.284 info: Bank.BankStandIn[0] c0cc0817-ded1-442a-88a5-b73c54197a4b банк: заморозка c0cc0817-ded1-442a-88a5-b73c54197a4b:HOLD_FUNDS 1190.00 RUB — HELD
+19:13:19.388 info: Bank.BankStandIn[0] c0cc0817-ded1-442a-88a5-b73c54197a4b банк: средства разморожены (c0cc0817-ded1-442a-88a5-b73c54197a4b:RELEASE_FUNDS)

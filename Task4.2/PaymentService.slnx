@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PaymentService/PaymentService.csproj" />
+    <Project Path="src/FraudCheckService/FraudCheckService.csproj" />
+    <Project Path="src/NotificationService/NotificationService.csproj" />
+    <Project Path="src/BankIntegrationService/BankIntegrationService.csproj" />
+    <Project Path="src/Bank/Bank.csproj" />
+    <Project Path="src/Messaging/Messaging.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PaymentService.Tests/PaymentService.Tests.csproj" />
+  </Folder>
+</Solution>
