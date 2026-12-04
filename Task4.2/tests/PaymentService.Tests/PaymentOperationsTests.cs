@@ -111,12 +111,73 @@ public sealed class PaymentOperationsTests(Postgres postgres) : IClassFixture<Po
         var request = (await stand.Payments.BeginTransferAsync(id, null, Ct)).Request!;
         await Task.Delay(TimeSpan.FromMilliseconds(150), Ct);
 
-        // команда пролежала дольше срока исполнения: шлюз её в банк не отправляет
-        (await stand.Payments.ApplyTransferResultAsync(id, stand.Execute(id, request).Status, Ct)).ShouldBe(TransferOutcome.Declined);
+        // команда пролежала дольше срока исполнения: банк перевода не знает, шлюз её в банк не отправляет.
+        // «Срок истёк» не окончателен: «не выполнен» записывает уточнение статуса перед разморозкой
+        (await stand.Payments.ApplyTransferResultAsync(id, stand.Execute(id, request).Status, Ct)).ShouldBe(TransferOutcome.Unknown);
         (await stand.ReleaseAsync(id, Ct)).ShouldBeFalse();
 
         (await stand.Payments.OperationsAsync(id, Ct)).Select(o => $"{o.Step}:{o.Result}")
             .ShouldBe(["HOLD_FUNDS:Held", "TRANSFER_TO_COUNTERPARTY:NotExecuted", "RELEASE_FUNDS:Released"]);
+    }
+
+    [Fact]
+    public async Task Repeat_of_an_executed_transfer_after_the_deadline_gets_the_bank_result()
+    {
+        var stand = await NewStandAsync(settings: new PaymentSettings(TimeSpan.FromMilliseconds(500), TimeSpan.Zero));
+        var id = await ApprovedAsync(stand);
+        var request = (await stand.Payments.BeginTransferAsync(id, null, Ct)).Request!;
+        // банк перевёл деньги, а шлюз упал до публикации результата
+        stand.Execute(id, request).Status.ShouldBe(BankStatus.Fulfilled);
+        await Task.Delay(TimeSpan.FromMilliseconds(1200), Ct);
+
+        // Kafka выдала ту же команду повторно уже после срока исполнения: шлюз спрашивает банк по ключу
+        (await stand.Payments.ApplyTransferResultAsync(id, stand.Execute(id, request).Status, Ct)).ShouldBe(TransferOutcome.Done);
+
+        (await StatusAsync(stand, id)).ShouldBe(PaymentStatus.Completed);
+        (await stand.Payments.OperationsAsync(id, Ct)).Select(o => $"{o.Step}:{o.Result}")
+            .ShouldBe(["HOLD_FUNDS:Held", "TRANSFER_TO_COUNTERPARTY:Done"]);
+        await Should.ThrowAsync<TransferCompletedException>(() => stand.ReleaseAsync(id, Ct));
+        stand.Sent.ShouldNotContainKey("RELEASE");
+    }
+
+    [Fact]
+    public async Task Expired_answer_is_settled_by_the_status_check_and_not_written_as_not_executed()
+    {
+        var stand = await NewStandAsync(settings: new PaymentSettings(TimeSpan.FromMilliseconds(500), TimeSpan.Zero));
+        var id = await ApprovedAsync(stand);
+        var request = (await stand.Payments.BeginTransferAsync(id, null, Ct)).Request!;
+        stand.Execute(id, request).Status.ShouldBe(BankStatus.Fulfilled);
+        await Task.Delay(TimeSpan.FromMilliseconds(1200), Ct);
+
+        // «срок истёк» без вопроса банку — суждение по своим часам, а не итог банка
+        (await stand.Payments.ApplyTransferResultAsync(id, BankStatus.Expired, Ct)).ShouldBe(TransferOutcome.Unknown);
+        (await stand.Payments.OperationsAsync(id, Ct)).ShouldNotContain(o => o.Step == "TRANSFER_TO_COUNTERPARTY");
+        (await stand.TransferStatusAsync(id, Ct)).ShouldBe(TransferResult.Done);
+
+        (await StatusAsync(stand, id)).ShouldBe(PaymentStatus.Completed);
+        await Should.ThrowAsync<TransferCompletedException>(() => stand.ReleaseAsync(id, Ct));
+        stand.Sent.ShouldNotContainKey("RELEASE");
+    }
+
+    [Fact]
+    public async Task Bank_result_that_contradicts_the_journal_keeps_the_status_and_the_refused_release_is_reported()
+    {
+        var stand = await NewStandAsync();
+        var id = await ApprovedAsync(stand);
+        var request = (await stand.Payments.BeginTransferAsync(id, null, Ct)).Request!;
+        stand.Execute(id, request).Status.ShouldBe(BankStatus.Fulfilled);
+        // в журнале уже неверный итог «не выполнен»: так записывала прежняя версия по «срок истёк» от шлюза
+        await stand.Store.RecordAsync(PaymentOperations.Key(id, PaymentOperations.TransferStep), id, PaymentOperations.TransferStep,
+            nameof(TransferResult.NotExecuted), null, Ct);
+
+        // подтверждение банка журнал не переписывает, и статус платежа с журналом не расходится
+        (await stand.Payments.ApplyTransferResultAsync(id, BankStatus.Fulfilled, Ct)).ShouldBe(TransferOutcome.Declined);
+        (await StatusAsync(stand, id)).ShouldBe(PaymentStatus.Transferring);
+
+        // банк разморозку отклоняет: это расхождение журнала с банком, а не «банк не отвечает»
+        var refused = await Should.ThrowAsync<ReleaseRefusedException>(() => stand.ReleaseAsync(id, Ct));
+        refused.Message.ShouldContain(nameof(TransferResult.NotExecuted));
+        stand.Sent["RELEASE"].ShouldBe(1);
     }
 
     [Fact]

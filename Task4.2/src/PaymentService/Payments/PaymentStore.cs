@@ -54,17 +54,23 @@ public sealed class PaymentStore(NpgsqlDataSource db)
         return await cmd.ExecuteScalarAsync(ct) as string;
     }
 
-    /// <summary>Запись в журнал и переход состояния одной транзакцией.</summary>
-    public async Task RecordAsync(string idempotencyKey, string paymentId, string step, string result, string? status, CancellationToken ct)
+    /// <summary>
+    /// Запись в журнал и переход состояния одной транзакцией. По ключу хранится первый записанный итог: если он
+    /// другой, состояние по новому итогу не меняется, чтобы платёж не разошёлся с журналом.
+    /// </summary>
+    /// <returns>Итог, который хранит журнал по этому ключу.</returns>
+    public async Task<string> RecordAsync(string idempotencyKey, string paymentId, string step, string result, string? status, CancellationToken ct)
     {
         await using var conn = await db.OpenConnectionAsync(ct);
         await using var tx = await conn.BeginTransactionAsync(ct);
-        await InsertOperationAsync(conn, tx, idempotencyKey, paymentId, step, result, ct);
-        if (status is not null) await TransitionAsync(conn, tx, paymentId, status, null, null, null, ct);
+        var recorded = await InsertOperationAsync(conn, tx, idempotencyKey, paymentId, step, result, ct);
+        if (status is not null && recorded == result) await TransitionAsync(conn, tx, paymentId, status, null, null, null, ct);
         await tx.CommitAsync(ct);
+        return recorded;
     }
 
-    internal static async Task InsertOperationAsync(NpgsqlConnection conn, NpgsqlTransaction tx, string idempotencyKey, string paymentId,
+    /// <returns>Итог по ключу: только что записанный или записанный раньше.</returns>
+    internal static async Task<string> InsertOperationAsync(NpgsqlConnection conn, NpgsqlTransaction tx, string idempotencyKey, string paymentId,
         string step, string result, CancellationToken ct)
     {
         await using var insert = new NpgsqlCommand("""
@@ -76,7 +82,10 @@ public sealed class PaymentStore(NpgsqlDataSource db)
         insert.Parameters.AddWithValue("payment", paymentId);
         insert.Parameters.AddWithValue("step", step);
         insert.Parameters.AddWithValue("result", result);
-        await insert.ExecuteNonQueryAsync(ct);
+        if (await insert.ExecuteNonQueryAsync(ct) == 1) return result;
+        await using var select = new NpgsqlCommand("select result from payment_operation where idempotency_key = @key", conn, tx);
+        select.Parameters.AddWithValue("key", idempotencyKey);
+        return (string)(await select.ExecuteScalarAsync(ct))!;
     }
 
     public async Task<IReadOnlyList<PaymentOperation>> ListOperationsAsync(string paymentId, CancellationToken ct)

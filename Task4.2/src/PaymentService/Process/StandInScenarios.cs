@@ -17,7 +17,7 @@ public sealed record StandInScenario
     public string? ExternalDelay { get; init; }        // задержка ответа внешних проверок, ISO 8601
     public string? FraudDelay { get; init; }           // задержка ответа антифрода, ISO 8601
     public int FraudDuplicates { get; init; }          // сколько раз антифрод повторит тот же ответ
-    public string Transfer { get; init; } = "OK";      // OK | DECLINE | LOST | NOT_RECEIVED (запрос не дошёл до банка)
+    public string Transfer { get; init; } = "OK";      // OK | DECLINE | LOST | NOT_RECEIVED (запрос не дошёл до банка) | SLOW_ANSWER (ответ через 4 с)
     public int ReleaseFailures { get; init; }          // сколько раз подряд банк не ответит на разморозку
     public int NotifyFailures { get; init; }           // сколько раз подряд Notification Service не примет уведомление
     public string Refund { get; init; } = "OK";        // OK | DECLINE (по старым реквизитам) | LOST

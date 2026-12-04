@@ -19,7 +19,13 @@ app.MapPost("/holds/{key}/cancel", (string key, BankStandIn bank) =>
     return Results.NoContent();
 });
 
-app.MapPost("/transfers", (TransferRequest request, BankStandIn bank, HttpContext http) => Reply(http, bank.Transfer(request)));
+// SLOW_ANSWER: перевод проведён и сохранён сразу, ответ уходит позже — в это время шлюз может упасть
+app.MapPost("/transfers", async (TransferRequest request, BankStandIn bank, HttpContext http) =>
+{
+    var answer = bank.Transfer(request);
+    if (request.Emulate?.Transfer == "SLOW_ANSWER") await Task.Delay(BankStandIn.SlowAnswerDelay);
+    return Reply(http, answer);
+});
 
 app.MapGet("/transfers/{key}", (string key, BankStandIn bank) => Results.Ok(bank.TransferStatus(key)));
 

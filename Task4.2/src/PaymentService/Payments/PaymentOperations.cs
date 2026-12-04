@@ -20,6 +20,11 @@ public sealed class TransferMayHaveHappenedException(string paymentId)
 public sealed class TransferCompletedException(string paymentId)
     : Exception($"перевод по платежу {paymentId} выполнен, разморозка невозможна");
 
+/// <summary>Банк отказал в разморозке: сумма уже списана переводом. Повтор этого не изменит, журнал расходится с банком.</summary>
+public sealed class ReleaseRefusedException(string paymentId, string? transfer)
+    : Exception($"банк отказал в разморозке по платежу {paymentId}: сумма уже списана переводом продавцу, " +
+                $"а в журнале перевод {transfer ?? "не записан"} — журнал расходится с банком, нужна сверка");
+
 public sealed class PaymentNotApprovedException(string paymentId, string status)
     : Exception($"платёж {paymentId} в состоянии {status}, перевод не отправляется");
 
@@ -141,24 +146,28 @@ public sealed class PaymentOperations(PaymentStore store, PaymentSettings settin
             new BankRequest(BankOperation.Transfer, key, payment.Amount, payment.Currency, payment.CounterpartyId, executeBefore));
     }
 
+    /// <summary>
+    /// Результат перевода. Шаг идёт по итогу из журнала: если там уже другой итог, банк с журналом расходится,
+    /// и разморозку, на которую этот итог приведёт, банк отклонит — её разберёт дежурный.
+    /// </summary>
     public async Task<TransferOutcome> ApplyTransferResultAsync(string paymentId, string status, CancellationToken ct)
     {
         var key = Key(paymentId, TransferStep);
+        string recorded;
         switch (status)
         {
             case BankStatus.Fulfilled:
-                await store.RecordAsync(key, paymentId, TransferStep, nameof(TransferResult.Done), PaymentStatus.Completed, ct);
-                return TransferOutcome.Done;
+                recorded = await store.RecordAsync(key, paymentId, TransferStep, nameof(TransferResult.Done), PaymentStatus.Completed, ct);
+                break;
             case BankStatus.Rejected:
-                await store.RecordAsync(key, paymentId, TransferStep, nameof(TransferResult.Declined), null, ct);
-                return TransferOutcome.Declined;
-            case BankStatus.Expired:
-                await store.RecordAsync(key, paymentId, TransferStep, nameof(TransferResult.NotExecuted), null, ct);
-                return TransferOutcome.Declined;
+                recorded = await store.RecordAsync(key, paymentId, TransferStep, nameof(TransferResult.Declined), null, ct);
+                break;
+            // «Срок истёк» — суждение шлюза, а не банка: «не выполнен» записывает только уточнение статуса после срока с запасом
             default:
                 await store.TransitionAsync(paymentId, PaymentStatus.TransferStatusUnknown, ct: ct);
                 return TransferOutcome.Unknown;
         }
+        return recorded == nameof(TransferResult.Done) ? TransferOutcome.Done : TransferOutcome.Declined;
     }
 
     /// <summary>Уточнение статуса перевода: итог из журнала или запрос статуса в банк.</summary>
@@ -197,9 +206,9 @@ public sealed class PaymentOperations(PaymentStore store, PaymentSettings settin
                 break;
             default: throw new BankUnavailableException("банк не ответил на запрос статуса перевода");
         }
-        await store.RecordAsync(key, paymentId, TransferStep, result.ToString(), result == TransferResult.Done ? PaymentStatus.Completed : null, ct);
         // итог мог уже записать опоздавший результат перевода: верно то, что в журнале
-        var recorded = Enum.Parse<TransferResult>((await store.FindOperationAsync(key, ct))!);
+        var recorded = Enum.Parse<TransferResult>(await store.RecordAsync(key, paymentId, TransferStep, result.ToString(),
+            result == TransferResult.Done ? PaymentStatus.Completed : null, ct));
         if (recorded == TransferResult.Done) await store.TransitionAsync(paymentId, PaymentStatus.Completed, ct: ct);
         return recorded;
     }
@@ -229,6 +238,7 @@ public sealed class PaymentOperations(PaymentStore store, PaymentSettings settin
     /// <summary>Результат запроса статуса перевода перед разморозкой или самой разморозки.</summary>
     /// <exception cref="TransferMayHaveHappenedException">Итог перевода ещё не известен.</exception>
     /// <exception cref="TransferCompletedException">Перевод выполнен.</exception>
+    /// <exception cref="ReleaseRefusedException">Банк отказал: сумма уже списана переводом.</exception>
     /// <exception cref="BankUnavailableException">Банк не ответил, деньги остаются замороженными.</exception>
     public async Task<BankStep<ReleaseResult>> ApplyReleaseResultAsync(string paymentId, string operation, string status,
         DateTimeOffset askedAt, TimeSpan? clockSkewMargin, CancellationToken ct)
@@ -242,6 +252,8 @@ public sealed class PaymentOperations(PaymentStore store, PaymentSettings settin
                 default: return await BeginReleaseAsync(paymentId, ct);
             }
         }
+        if (status == BankStatus.Rejected)
+            throw new ReleaseRefusedException(paymentId, await store.FindOperationAsync(Key(paymentId, TransferStep), ct));
         if (status != BankStatus.Fulfilled) throw new BankUnavailableException("банк не отвечает на разморозку");
         await store.RecordAsync(Key(paymentId, ReleaseStep), paymentId, ReleaseStep, "Released", null, ct);
         return BankStep<ReleaseResult>.Done(ReleaseResult.Released);

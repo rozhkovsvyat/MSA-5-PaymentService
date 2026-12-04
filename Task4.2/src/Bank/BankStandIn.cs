@@ -3,7 +3,10 @@ using System.Text.Json;
 namespace Bank;
 
 /// <param name="Hold">OK | DECLINE | LOST (заморожено, ответ потерян) | LATE (запрос дошёл до банка уже после отмены).</param>
-/// <param name="Transfer">OK | DECLINE | LOST (переведено, ответ потерян) | NOT_RECEIVED (запрос не дошёл до банка).</param>
+/// <param name="Transfer">
+/// OK | DECLINE | LOST (переведено, ответ потерян) | NOT_RECEIVED (запрос не дошёл до банка) |
+/// SLOW_ANSWER (переведено сразу, ответ уходит через <see cref="BankStandIn.SlowAnswerDelay"/>).
+/// </param>
 /// <param name="ReleaseFailures">Сколько раз подряд банк не ответит на разморозку.</param>
 /// <param name="Refund">OK | DECLINE (по старым реквизитам) | LOST.</param>
 /// <param name="RefundNotReceived">Сколько отправок возврата подряд не дойдёт до банка.</param>
@@ -43,6 +46,9 @@ public sealed class BankStandIn
 
     // через сколько «опоздавший» запрос заморозки доходит до банка в сценарии LATE
     private static readonly TimeSpan LateHoldDelay = TimeSpan.FromSeconds(1);
+
+    /// <summary>Через сколько банк отвечает на перевод в сценарии SLOW_ANSWER: меньше тайм-аута шлюза (5 с).</summary>
+    public static readonly TimeSpan SlowAnswerDelay = TimeSpan.FromSeconds(4);
 
     // Столько выполненная операция не видна в запросе статуса. Это меньше запаса на расхождение часов, поэтому
     // «не найден» после срока исполнения и запаса значит «не выполнен» и у заглушки.
@@ -146,6 +152,12 @@ public sealed class BankStandIn
             log.LogWarning("{PaymentId} банк: перевод {Key} продавцу {CounterpartyId} — {Result}, ответ потерян",
                 request.PaymentId, request.Key, request.CounterpartyId, result);
             return null;
+        }
+        if (mode == "SLOW_ANSWER")
+        {
+            log.LogWarning("{PaymentId} банк: перевод {Key} продавцу {CounterpartyId} — {Result}, ответ уйдёт через {Delay} с",
+                request.PaymentId, request.Key, request.CounterpartyId, result, SlowAnswerDelay.TotalSeconds);
+            return new OperationAnswer(result);
         }
         log.LogInformation("{PaymentId} банк: перевод {Key} продавцу {CounterpartyId} — {Result}",
             request.PaymentId, request.Key, request.CounterpartyId, result);

@@ -66,7 +66,10 @@ public static class BankOperation
 
 /// <summary>Как ведёт себя заглушка банка на этом платеже; у настоящего банка такого поля нет.</summary>
 /// <param name="Hold">OK | DECLINE | LOST (заморожено, ответ потерян) | LATE (запрос дошёл до банка уже после отмены).</param>
-/// <param name="Transfer">OK | DECLINE | LOST (переведено, ответ потерян) | NOT_RECEIVED (запрос не дошёл до банка).</param>
+/// <param name="Transfer">
+/// OK | DECLINE | LOST (переведено, ответ потерян) | NOT_RECEIVED (запрос не дошёл до банка) |
+/// SLOW_ANSWER (переведено сразу, ответ уходит через 4 с).
+/// </param>
 /// <param name="ReleaseFailures">Сколько раз подряд банк не ответит на разморозку.</param>
 /// <param name="Refund">OK | DECLINE (по старым реквизитам) | LOST.</param>
 /// <param name="RefundNotReceived">Сколько отправок возврата подряд не дойдёт до банка.</param>
@@ -90,13 +93,16 @@ public static class BankStatus
 {
     /// <summary>Операция выполнена; для запроса статуса — операция в банке выполнена.</summary>
     public const string Fulfilled = "FULFILLED";
-    /// <summary>Банк отказал; для запроса статуса — банк операцию отклонил.</summary>
+    /// <summary>Банк отказал; для запроса статуса — банк операцию отклонил; для разморозки — сумма уже списана переводом.</summary>
     public const string Rejected = "REJECTED";
     /// <summary>Запрос ушёл в банк, ответа нет: операция могла пройти.</summary>
     public const string Unknown = "UNKNOWN";
     /// <summary>Банк недоступен, операция точно не выполнена: можно повторить.</summary>
     public const string Failed = "FAILED";
-    /// <summary>Срок исполнения истёк до отправки в банк: операция не выполнена и уже не будет.</summary>
+    /// <summary>
+    /// Срок исполнения истёк, банк операцию по ключу не знает, в банк она не отправлена. Окончательно «не выполнена»
+    /// её признаёт только уточнение статуса после срока с запасом.
+    /// </summary>
     public const string Expired = "EXPIRED";
     /// <summary>Запрос статуса: банк такой операции не знает.</summary>
     public const string NotFound = "NOT_FOUND";

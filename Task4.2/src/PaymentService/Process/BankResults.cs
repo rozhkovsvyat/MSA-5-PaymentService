@@ -75,11 +75,17 @@ public sealed class BankResults(PendingBankCommands pending, PaymentSteps paymen
         }
         switch (result.Operation)
         {
-            case BankOperation.Transfer:
+            case BankOperation.Transfer when result.Status != BankStatus.Expired:
                 // ключ перевода у платежа один: результат с другим ключом не о нём
                 if (result.IdempotencyKey != PaymentOperations.Key(result.PaymentId, PaymentOperations.TransferStep))
                     throw new UnreadableMessageException($"результат перевода с чужим ключом {result.IdempotencyKey}");
-                await payments.ApplyTransferResultAsync(result.PaymentId, result.Status, ct);
+                var recorded = await payments.ApplyTransferResultAsync(result.PaymentId, result.Status, ct);
+                if (result.Status == BankStatus.Fulfilled && recorded != TransferOutcome.Done)
+                {
+                    log.LogError("{PaymentId} результат перевода пришёл, когда шаг его уже не ждал: банк перевёл деньги, а в журнале перевод не выполнен — журнал расходится с банком, нужна сверка",
+                        result.PaymentId);
+                    return;
+                }
                 break;
             case BankOperation.Refund when result.Status != BankStatus.Expired:
                 if (!int.TryParse(result.IdempotencyKey.Split(':')[^1], out var attempt)

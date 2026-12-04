@@ -185,6 +185,11 @@ public sealed class PaymentSteps(PaymentOperations payments, BankGateway bank, L
         {
             return new StepResult.Incident(e.Message);
         }
+        catch (ReleaseRefusedException e)
+        {
+            log.LogError("{PaymentId} RELEASE_FUNDS: {Reason}", job.PaymentId, e.Message);
+            return new StepResult.Incident(e.Message);
+        }
         catch (BankUnavailableException e)
         {
             return new StepResult.Retry(e.Message);

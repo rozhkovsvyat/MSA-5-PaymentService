@@ -675,6 +675,34 @@ service_log bank-integration-service | grep "$id TRANSFER" | sed 's/^/  лог �
 log "  перевод в банке: $transfer"
 [ "$transfer" = NOT_FOUND ] || { log "  просроченный перевод дошёл до банка"; exit 1; }
 
+ids=$(start_payment "$(jq -c '. + {transferExecutionWindow: "PT3S", clockSkewMargin: "PT2S"}' <<<"$(body client-30a 2420 '{"transfer":"SLOW_ANSWER"}')")")
+id=${ids% *}
+log "30a. банк выполнил перевод, шлюз упал до публикации результата, повтор команды — после срока исполнения (3 с): платёж $id, процесс ${ids#* }"
+transfer=
+for _ in $(seq 1 100); do # банк провёл перевод и держит ответ 4 с — шлюз всё это время ждёт ответа
+  transfer=$(curl -sf "http://localhost:3004/transfers/${id}%3ATRANSFER_TO_COUNTERPARTY" | jq -r .status)
+  [ "$transfer" = DONE ] && break
+  sleep 0.1
+done
+[ "$transfer" = DONE ] || { log "  банк не провёл перевод"; exit 1; }
+docker kill bank-integration-service >/dev/null 2>&1
+log "  банк провёл перевод; шлюз убит (SIGKILL), пока ждал ответа банка: результат не опубликован, команда в Kafka не подтверждена"
+sleep 5 # дольше срока исполнения перевода
+docker start bank-integration-service >/dev/null 2>&1
+record 30a "повтор выполненного перевода после срока: шлюз упал до публикации результата" ${ids}
+status=$(payment "$id" | jq -r .payment.status)
+journal=$(payment "$id" | jq -r '[.operations[] | "\(.step):\(.result)"] | join(", ")')
+releases=$(payment "$id" | jq '[.operations[] | select(.step == "RELEASE_FUNDS")] | length')
+transfer=$(curl -sf "http://localhost:3004/transfers/${id}%3ATRANSFER_TO_COUNTERPARTY" | jq -r .status)
+executed=$(service_log bank | grep -c "$id банк: перевод .* — DONE" || true)
+repeat=$(service_log bank-integration-service | grep "$id TRANSFER " | grep -c "банк уже провёл операцию по этому ключу" || true)
+service_log bank-integration-service | grep "$id TRANSFER" | sed 's/^/  лог шлюза: /' || true
+service_log bank | grep "$id банк: перевод" | sed 's/^/  лог банка: /' || true
+service_log payment-service | grep -E "$id (TRANSFER_TO_COUNTERPARTY|CHECK_TRANSFER_STATUS|результат)" | sed 's/^/  лог: /' || true
+log "  статус $status, журнал: $journal; перевод в банке: $transfer, проведён раз: $executed; повтор получил итог банка: $repeat"
+[ "$status" = COMPLETED ] && [ "$releases" = 0 ] && [ "$transfer" = DONE ] && [ "$executed" = 1 ] && [ "$repeat" -ge 1 ] \
+  || { log "  повтор выполненного перевода не восстановил итог банка"; exit 1; }
+
 ids=$(start_payment "$(body client-31 2450 '{"fraud":"MANUAL"}')")
 id=${ids% *}
 log "31. Payment Service упал после отправки команды перевода: платёж $id, процесс ${ids#* }"

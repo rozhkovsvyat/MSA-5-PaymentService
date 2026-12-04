@@ -99,7 +99,17 @@ internal sealed class TestStand(NpgsqlDataSource db, Emulation emulate, PaymentS
     public (string Status, decimal? Amount) Execute(string paymentId, BankRequest request)
     {
         Sent[request.Operation] = Sent.GetValueOrDefault(request.Operation) + 1;
-        if (request.ExecuteBefore is { } deadline && DateTimeOffset.UtcNow >= deadline) return (BankStatus.Expired, null);
+        if (request.ExecuteBefore is { } deadline && DateTimeOffset.UtcNow >= deadline)
+        {
+            // как шлюз: повтор уже выполненной операции получает итог банка, новая операция в банк не уходит
+            var status = request.Operation switch
+            {
+                BankOperation.Transfer => State(bank.TransferStatus(request.IdempotencyKey).Status),
+                BankOperation.Refund => State(bank.RefundStatus(request.IdempotencyKey).Status),
+                _ => BankStatus.NotFound,
+            };
+            return (status == BankStatus.NotFound ? BankStatus.Expired : status, null);
+        }
         switch (request.Operation)
         {
             case BankOperation.Hold:
@@ -112,8 +122,12 @@ internal sealed class TestStand(NpgsqlDataSource db, Emulation emulate, PaymentS
             case BankOperation.TransferStatus:
                 return (State(bank.TransferStatus(request.IdempotencyKey).Status), null);
             case BankOperation.Release:
-                return (bank.Release(new ReleaseRequest(request.IdempotencyKey, paymentId, emulate)) == ReleaseOutcome.Released
-                    ? BankStatus.Fulfilled : BankStatus.Failed, null);
+                return (bank.Release(new ReleaseRequest(request.IdempotencyKey, paymentId, emulate)) switch
+                {
+                    ReleaseOutcome.Released => BankStatus.Fulfilled,
+                    ReleaseOutcome.AlreadyTransferred => BankStatus.Rejected, // HTTP 409: сумма уже списана переводом
+                    _ => BankStatus.Failed,
+                }, null);
             case BankOperation.Refund:
                 return (Outcome(bank.Refund(new RefundRequest(request.IdempotencyKey, paymentId, request.Amount ?? 0, request.ExecuteBefore, emulate))?.Result, "DONE"), null);
             case BankOperation.RefundStatus:

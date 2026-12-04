@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Messaging;
@@ -22,21 +23,43 @@ public sealed class BankGateway(HttpClient bank, IMessagePublisher publisher, IL
     /// <summary>Банк ответил не по контракту: для шлюза это то же, что нет ответа.</summary>
     private sealed class NoAnswerException(string message) : Exception(message);
 
+    /// <summary>Банк отказал в операции (HTTP 409): повтор этого не изменит.</summary>
+    private sealed class RefusedException(string message) : Exception(message);
+
     /// <exception cref="UnreadableMessageException">Команда не по контракту.</exception>
     public async Task HandleAsync(string topic, string key, string value, CancellationToken ct)
     {
         var command = MessageJson.Read<BankCommand>(value);
         var askedAt = DateTimeOffset.UtcNow;
         var outcome = command.ExecuteBefore < askedAt
-            ? new Outcome(BankStatus.Expired, Detail: "срок исполнения истёк, в банк не отправлено")
+            ? await AfterDeadlineAsync(command, ct)
             : await CallAsync(command, ct);
         await publisher.PublishAsync(Topics.BankOperationResult, command.PaymentId,
             new BankOperationResult(command.CorrelationId, command.Operation, command.PaymentId, command.IdempotencyKey,
                 outcome.Status, askedAt, outcome.Amount, outcome.Detail), ct);
 
-        var level = outcome.Status is BankStatus.Unknown or BankStatus.Failed or BankStatus.Expired ? LogLevel.Warning : LogLevel.Information;
+        var level = command.Operation == Release && outcome.Status == BankStatus.Rejected ? LogLevel.Error
+            : outcome.Status is BankStatus.Unknown or BankStatus.Failed or BankStatus.Expired ? LogLevel.Warning : LogLevel.Information;
         log.Log(level, "{PaymentId} {Operation} {Key}: {Status}{Detail}", command.PaymentId, command.Operation, command.IdempotencyKey,
             outcome.Status, outcome.Detail is null ? "" : $" ({outcome.Detail})");
+    }
+
+    /// <summary>
+    /// Срок исполнения истёк. Это может быть повтор команды, которую банк уже выполнил, а шлюз упал до публикации
+    /// результата: тогда банк знает операцию по ключу, и возвращается его итог. Иначе операция в банк не отправляется.
+    /// </summary>
+    private async Task<Outcome> AfterDeadlineAsync(BankCommand c, CancellationToken ct)
+    {
+        var statusQuery = c.Operation switch { Transfer => TransferStatus, Refund => RefundStatus, _ => null };
+        if (statusQuery is null) return new Outcome(BankStatus.Expired, Detail: "срок исполнения истёк, в банк не отправлено");
+        var known = await CallAsync(c with { Operation = statusQuery }, ct);
+        return known.Status switch
+        {
+            BankStatus.Fulfilled => known with { Detail = "срок исполнения истёк, банк уже провёл операцию по этому ключу" },
+            BankStatus.Rejected => known with { Detail = "срок исполнения истёк, банк уже отклонил операцию по этому ключу" },
+            BankStatus.NotFound => new Outcome(BankStatus.Expired, Detail: "срок исполнения истёк, банк операцию не знает, в банк не отправлено"),
+            _ => new Outcome(BankStatus.Unknown, Detail: "срок исполнения истёк, итог в банке узнать не удалось"),
+        };
     }
 
     private async Task<Outcome> CallAsync(BankCommand c, CancellationToken ct)
@@ -65,7 +88,15 @@ public sealed class BankGateway(HttpClient bank, IMessagePublisher publisher, IL
                 case RefundStatus:
                     return Status(await GetAsync<StatusAnswer>($"refunds/{Path(c.IdempotencyKey)}", ct));
                 case Release:
-                    await SendAsync(HttpMethod.Post, "releases", new { key = c.IdempotencyKey, paymentId = c.PaymentId, emulate = c.Emulate }, ct);
+                    try
+                    {
+                        using var released = await SendAsync(HttpMethod.Post, "releases", new { key = c.IdempotencyKey, paymentId = c.PaymentId, emulate = c.Emulate }, ct);
+                    }
+                    catch (RefusedException)
+                    {
+                        // разморозку банк отклоняет, только если сумма уже списана переводом: это не «банк не отвечает»
+                        return new Outcome(BankStatus.Rejected, Detail: "банк отказал в разморозке: сумма уже списана переводом продавцу");
+                    }
                     return new Outcome(BankStatus.Fulfilled);
                 case DebitCounterparty:
                     var debit = await PostAsync<DebitAnswer>("debits",
@@ -75,7 +106,7 @@ public sealed class BankGateway(HttpClient bank, IMessagePublisher publisher, IL
                     throw new UnreadableMessageException($"неизвестная операция {c.Operation}");
             }
         }
-        catch (Exception e) when (e is HttpRequestException or NoAnswerException or JsonException
+        catch (Exception e) when (e is HttpRequestException or NoAnswerException or RefusedException or JsonException
                                       || (e is TaskCanceledException && !ct.IsCancellationRequested))
         {
             // заморозка, перевод и возврат могли пройти; остальное банк точно не выполнил или ничего не меняет
@@ -122,8 +153,10 @@ public sealed class BankGateway(HttpClient bank, IMessagePublisher publisher, IL
         if (body is not null) request.Content = JsonContent.Create(body, options: MessageJson.Options);
         var response = await bank.SendAsync(request, ct);
         if (response.IsSuccessStatusCode) return response;
+        var code = response.StatusCode;
         response.Dispose();
-        throw new NoAnswerException($"HTTP {(int)response.StatusCode}");
+        if (code == HttpStatusCode.Conflict) throw new RefusedException($"HTTP {(int)code}");
+        throw new NoAnswerException($"HTTP {(int)code}");
     }
 
     // ключ вида paymentId:STEP — без кодирования двоеточие в относительном пути читается как схема URI
